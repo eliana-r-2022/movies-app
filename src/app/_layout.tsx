@@ -1,17 +1,12 @@
 import React from 'react';
-import { Stack } from 'expo-router';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Stack, Tabs } from 'expo-router';
 
 export default function Layout() {
   return (
-    <SafeAreaProvider>
-      <Stack screenOptions={{ headerShown: true }}>
-        <Stack.Screen name="index" options={{ title: 'Home' }} />
-        <Stack.Screen name="movies/index" options={{ title: 'Movies' }} />
-        <Stack.Screen name="movies/[id]" options={{ title: 'Movie Details' }} />
-        <Stack.Screen name="movies/categories" options={{ title: 'Categories' }} />
-        <Stack.Screen name="profiles/index" options={{ title: 'Profile' }} />
-      </Stack>
-    </SafeAreaProvider>
+      <Tabs screenOptions={{ tabBarActiveTintColor: '#000' }}>
+        <Tabs.Screen name="index" options={{ title: 'Home' }} />
+        <Tabs.Screen name="movies" options={{ title: 'Movies' }} />
+        <Tabs.Screen name="categories" options={{ title: 'Categories' }} />
+      </Tabs>
   );
 }
